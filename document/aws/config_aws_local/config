@@ -1,0 +1,15 @@
+[default]
+region = us-east-1
+output = json
+	
+[profile localstack]
+region = us-east-2
+output = json
+endpoint_url = http://localhost.localstack.cloud:4566
+
+[profile personal]
+region = us-east-1
+output = json
+
+[profile roles-anywhere]
+credential_process = C:/Users/Usuario/.aws/aws_signing_helper credential-process --certificate C:/Users/Usuario/.aws/client_roles_cert.pem --private-key C:/Users/Usuario/.aws/client_roles_key.pem --trust-anchor-arn arn:aws:rolesanywhere:us-east-1:AccountID12345:trust-anchor/216ba80a-4885-4e2c-9a5e-7c459c29d739 --profile-arn arn:aws:rolesanywhere:us-east-1:AccountID12345:profile/a4d2f28c-c8f2-4257-bed1-038e047bbb94 --role-arn arn:aws:iam::AccountID12345:role/demo-roles-anywhere

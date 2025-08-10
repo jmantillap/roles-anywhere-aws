@@ -1,0 +1,32 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "rol para acceder a un bucket de S3 a traves de rolesAnywhere"
+Resources:
+  RoleS3upload:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: demo-roles-anywhere
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - rolesanywhere.amazonaws.com
+            Action:
+              - sts:AssumeRole
+              - sts:SetSourceIdentity
+              - sts:TagSession
+      Path: /
+      Policies:
+        - PolicyName: file-uploads-roles-anywhere
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Action:
+                  - s3:PutObject
+                Resource:
+                  [
+                    "arn:aws:s3:::bucket-demo-roles-anywhere/*",
+                    "arn:aws:s3:::bucket-demo-roles-anywhere",
+                  ]
+                Effect: Allow
